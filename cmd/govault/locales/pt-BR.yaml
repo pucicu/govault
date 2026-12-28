@@ -441,6 +441,22 @@ trashSomeNotDeleted: "Alguns itens não puderam ser excluídos: {reason}"
 passkeysNotCopied: Chaves de acesso não são copiadas
 passkeysNotCopiedDetail: A cópia contém os dados de login sem a chave de acesso.
 cloneName: "{name} (Cópia)"
+convertTo: "Converter em"
+convertItem: "Converter item"
+convertTitle: "Converter “{name}” em {type}?"
+convertMessage: "O GoVault cria um novo item do tipo {type} com o nome, as anotações, os campos personalizados e a pasta deste item. Depois você escolhe se mantém este item ou o move para a lixeira."
+convertLosesData: "Os dados do tipo {type}, o histórico de senhas e os campos personalizados vinculados não são transferidos. Eles permanecem neste item."
+convertAction: "Converter"
+convertAttachmentsBlocked: "Itens com anexos não podem ser convertidos"
+convertDone: "Convertido em {type}"
+convertDoneDetail: "O item anterior está na lixeira."
+convertTrashFailed: "Convertido, mas o item anterior não foi movido para a lixeira"
+convertKeepTitle: "Manter o item anterior?"
+convertKeepMessage: "“{name}” agora está salvo como {type}. O item anterior pode continuar no cofre ou ir para a lixeira, de onde pode ser restaurado."
+convertKeepAction: "Manter"
+convertKeptDetail: "O item anterior foi mantido."
+convertSuggested: "{count, plural, one {# valor obtido das anotações} other {# valores obtidos das anotações}}"
+convertSuggestedDetail: "Confira antes de salvar. As anotações não são alteradas."
 renameFolderTitle: Renomear pasta
 folderName: Nome da pasta
 folderNameRequired: O nome da pasta é obrigatório.

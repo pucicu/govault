@@ -441,6 +441,22 @@ trashSomeNotDeleted: "Часть элементов не удалось удал
 passkeysNotCopied: Passkey не копируются
 passkeysNotCopiedDetail: Копия содержит данные входа без ключа Passkey.
 cloneName: "{name} (копия)"
+convertTo: "Преобразовать в"
+convertItem: "Преобразовать элемент"
+convertTitle: "Преобразовать «{name}» в {type}?"
+convertMessage: "GoVault создаст новый элемент типа {type} с названием, заметками, пользовательскими полями и папкой этого элемента. Затем вы решите, оставить этот элемент или переместить его в корзину."
+convertLosesData: "Данные типа {type}, история паролей и связанные пользовательские поля не переносятся. Они остаются в этом элементе."
+convertAction: "Преобразовать"
+convertAttachmentsBlocked: "Элементы с вложениями нельзя преобразовать"
+convertDone: "Преобразовано в {type}"
+convertDoneDetail: "Прежний элемент находится в корзине."
+convertTrashFailed: "Преобразовано, но прежний элемент не перемещён в корзину"
+convertKeepTitle: "Оставить прежний элемент?"
+convertKeepMessage: "«{name}» сохранён как {type}. Прежний элемент можно оставить в хранилище или переместить в корзину, откуда его можно восстановить."
+convertKeepAction: "Оставить"
+convertKeptDetail: "Прежний элемент оставлен."
+convertSuggested: "{count, plural, one {# значение взято из заметок} few {# значения взяты из заметок} many {# значений взято из заметок} other {# значения взято из заметок}}"
+convertSuggestedDetail: "Проверьте их перед сохранением. Заметки не изменяются."
 renameFolderTitle: Переименовать папку
 folderName: Название папки
 folderNameRequired: Укажите название папки.

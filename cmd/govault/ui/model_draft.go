@@ -47,8 +47,12 @@ type EditFieldDraft struct {
 }
 
 type EditDraft struct {
-	ID             string
-	IsNew          bool
+	ID    string
+	IsNew bool
+	// ConvertFrom is the ID of the item a new draft converts: once the
+	// draft's item is saved, GoVault asks whether to keep that one or
+	// move it to Trash.
+	ConvertFrom    string
 	Type           api.CipherType
 	Name           string
 	FolderID       string
@@ -335,7 +339,7 @@ func (m *AppModel) SaveDraft(cx *core.Scope) {
 				// The user left this draft; another one may be open now.
 				if err == nil || localCopyFailed {
 					m.RefreshVaultData()
-					m.ShowToast(ui.ToastSuccess, locales.ItemSaved(m.Scope), "")
+					m.finishSaved(cx, draft)
 				} else {
 					m.ShowToast(ui.ToastError, locales.SaveFailed(m.Scope), m.errorText(err))
 				}
@@ -374,11 +378,24 @@ func (m *AppModel) SaveDraft(cx *core.Scope) {
 			m.ReleaseSecureInput()
 			if localCopyFailed {
 				m.ShowLocalCopyWarning(locales.ItemSaved(m.Scope))
+				if draft.ConvertFrom != "" {
+					m.askTrashConverted(cx, draft)
+				}
 				return
 			}
-			m.ShowToast(ui.ToastSuccess, locales.ItemSaved(m.Scope), "")
+			m.finishSaved(cx, draft)
 		})
 	}()
+}
+
+// finishSaved reports a saved draft; after a conversion it asks what to do
+// with the converted item.
+func (m *AppModel) finishSaved(cx *core.Scope, draft *EditDraft) {
+	if draft.ConvertFrom == "" {
+		m.ShowToast(ui.ToastSuccess, locales.ItemSaved(m.Scope), "")
+		return
+	}
+	m.askTrashConverted(cx, draft)
 }
 
 // ShowLocalCopyWarning reports a change the server accepted but GoVault

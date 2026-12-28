@@ -652,6 +652,54 @@ passkeysNotCopiedDetail: The copy has the login details without the passkey.
 cloneName:
   message: "{name} (Copy)"
   description: The name of a new item cloned from the item called name.
+convertTo:
+  message: "Convert to"
+  description: A submenu, and the button that opens it, listing the item types the selected item can be converted to.
+convertItem:
+  message: "Convert item"
+  description: What screen readers say of the button that converts the item to another type.
+convertTitle:
+  message: "Convert “{name}” to {type}?"
+  description: The title of the dialog confirming a conversion; name is the item's name and type the new type.
+convertMessage:
+  message: "GoVault creates a new item of the type {type} with this item’s name, notes, custom fields and folder. Afterwards you choose whether to keep this item or move it to Trash."
+  description: Explains how a conversion works; type is the new type.
+convertLosesData:
+  message: "The details of the type {type}, the password history and linked custom fields are not carried over. They stay in this item."
+  description: Added when the conversion drops data; type is the item's current type.
+convertAction:
+  message: "Convert"
+  description: The button that confirms the conversion (verb).
+convertAttachmentsBlocked:
+  message: "Items with attachments cannot be converted"
+  description: A disabled menu line saying why the item cannot be converted.
+convertDone:
+  message: "Converted to {type}"
+  description: A notice after the converted item was saved; type is the new type.
+convertDoneDetail:
+  message: "The previous item is in Trash."
+  description: The notice's second line after a conversion.
+convertTrashFailed:
+  message: "Converted, but the previous item was not moved to Trash"
+  description: A warning when the user chose to move the previous item to Trash and that failed.
+convertKeepTitle:
+  message: "Keep the previous item?"
+  description: The title of the question, after a converted item was saved, whether to keep the item it was converted from.
+convertKeepMessage:
+  message: "“{name}” is now saved as {type}. The previous item can stay in the vault or move to Trash, where it can be restored."
+  description: The question's text; name is the item's name and type its new type.
+convertKeepAction:
+  message: "Keep"
+  description: The button that keeps the previous item (verb).
+convertKeptDetail:
+  message: "The previous item was kept."
+  description: The second line of the notice after the previous item was kept.
+convertSuggested:
+  message: "{count, plural, one {# value taken from the notes} other {# values taken from the notes}}"
+  description: A notice after converting an item, saying how many values from its notes fill the new fields.
+convertSuggestedDetail:
+  message: "Check them before saving. The notes stay unchanged."
+  description: The notice's second line.
 renameFolderTitle: Rename Folder
 folderName: Folder name
 folderNameRequired: Folder name is required.

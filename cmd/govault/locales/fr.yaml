@@ -441,6 +441,22 @@ trashSomeNotDeleted: "Certains éléments n’ont pas pu être supprimés : {rea
 passkeysNotCopied: Les clés d’accès ne sont pas copiées
 passkeysNotCopiedDetail: La copie contient les identifiants sans la clé d’accès.
 cloneName: "{name} (Copie)"
+convertTo: "Convertir en"
+convertItem: "Convertir l’élément"
+convertTitle: "Convertir « {name} » en {type} ?"
+convertMessage: "GoVault crée un nouvel élément de type {type} avec le nom, les notes, les champs personnalisés et le dossier de cet élément. Vous choisissez ensuite de conserver cet élément ou de le mettre à la corbeille."
+convertLosesData: "Les données du type {type}, l’historique des mots de passe et les champs personnalisés liés ne sont pas repris. Ils restent dans cet élément."
+convertAction: "Convertir"
+convertAttachmentsBlocked: "Les éléments avec pièces jointes ne peuvent pas être convertis"
+convertDone: "Converti en {type}"
+convertDoneDetail: "L’élément précédent est dans la corbeille."
+convertTrashFailed: "Converti, mais l’élément précédent n’a pas été mis à la corbeille"
+convertKeepTitle: "Conserver l’élément précédent ?"
+convertKeepMessage: "« {name} » est maintenant enregistré comme {type}. L’élément précédent peut rester dans le coffre ou être mis à la corbeille, d’où il peut être restauré."
+convertKeepAction: "Conserver"
+convertKeptDetail: "L’élément précédent a été conservé."
+convertSuggested: "{count, plural, one {# valeur reprise des notes} other {# valeurs reprises des notes}}"
+convertSuggestedDetail: "Vérifiez-les avant d’enregistrer. Les notes restent inchangées."
 renameFolderTitle: Renommer le dossier
 folderName: Nom du dossier
 folderNameRequired: Le nom du dossier est requis.

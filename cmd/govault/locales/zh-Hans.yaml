@@ -441,6 +441,22 @@ trashSomeNotDeleted: "部分项目无法删除：{reason}"
 passkeysNotCopied: 通行密钥不会被复制
 passkeysNotCopiedDetail: 副本仅包含登录信息，不包含通行密钥。
 cloneName: "{name}（副本）"
+convertTo: "转换为"
+convertItem: "转换项目"
+convertTitle: "将“{name}”转换为{type}？"
+convertMessage: "GoVault 将创建一个{type}类型的新项目，沿用此项目的名称、备注、自定义字段和文件夹。之后由你选择保留此项目还是将其移到回收站。"
+convertLosesData: "{type}类型的信息、密码历史记录和关联的自定义字段不会转移，它们保留在此项目中。"
+convertAction: "转换"
+convertAttachmentsBlocked: "带附件的项目无法转换"
+convertDone: "已转换为{type}"
+convertDoneDetail: "原项目在回收站中。"
+convertTrashFailed: "已转换，但原项目未能移到回收站"
+convertKeepTitle: "保留原项目？"
+convertKeepMessage: "“{name}”现已保存为{type}。原项目可以留在密码库中，也可以移到回收站，之后仍可恢复。"
+convertKeepAction: "保留"
+convertKeptDetail: "已保留原项目。"
+convertSuggested: "{count, plural, other {已从备注中提取 # 个值}}"
+convertSuggestedDetail: "保存前请检查。备注保持不变。"
 renameFolderTitle: 重命名文件夹
 folderName: 文件夹名称
 folderNameRequired: 文件夹名称不能为空。

@@ -441,6 +441,22 @@ trashSomeNotDeleted: "No se pudieron eliminar algunos elementos: {reason}"
 passkeysNotCopied: Las claves de acceso no se copian
 passkeysNotCopiedDetail: La copia incluye los datos de acceso sin la clave de acceso.
 cloneName: "{name} (Copia)"
+convertTo: "Convertir en"
+convertItem: "Convertir elemento"
+convertTitle: "¿Convertir «{name}» en {type}?"
+convertMessage: "GoVault crea un elemento nuevo del tipo {type} con el nombre, las notas, los campos personalizados y la carpeta de este elemento. Después eliges si conservar este elemento o moverlo a la papelera."
+convertLosesData: "Los datos del tipo {type}, el historial de contraseñas y los campos personalizados vinculados no se transfieren. Se conservan en este elemento."
+convertAction: "Convertir"
+convertAttachmentsBlocked: "Los elementos con adjuntos no se pueden convertir"
+convertDone: "Convertido en {type}"
+convertDoneDetail: "El elemento anterior está en la papelera."
+convertTrashFailed: "Convertido, pero el elemento anterior no se movió a la papelera"
+convertKeepTitle: "¿Conservar el elemento anterior?"
+convertKeepMessage: "«{name}» ya está guardado como {type}. El elemento anterior puede quedarse en la caja fuerte o moverse a la papelera, desde donde se puede restaurar."
+convertKeepAction: "Conservar"
+convertKeptDetail: "Se conservó el elemento anterior."
+convertSuggested: "{count, plural, one {# valor tomado de las notas} other {# valores tomados de las notas}}"
+convertSuggestedDetail: "Revísalos antes de guardar. Las notas no cambian."
 renameFolderTitle: Renombrar carpeta
 folderName: Nombre de la carpeta
 folderNameRequired: El nombre de la carpeta es obligatorio.

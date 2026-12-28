@@ -441,6 +441,22 @@ trashSomeNotDeleted: "部分項目無法刪除：{reason}"
 passkeysNotCopied: 密碼金鑰不會被複製
 passkeysNotCopiedDetail: 副本僅包含登入資訊，不包含密碼金鑰。
 cloneName: "{name}（副本）"
+convertTo: "轉換為"
+convertItem: "轉換項目"
+convertTitle: "將「{name}」轉換為{type}？"
+convertMessage: "GoVault 會建立一個{type}類型的新項目，沿用此項目的名稱、備註、自訂欄位和資料夾。之後由你選擇保留此項目或將其移到垃圾桶。"
+convertLosesData: "{type}類型的資訊、密碼歷史記錄和連結的自訂欄位不會轉移，它們會保留在此項目中。"
+convertAction: "轉換"
+convertAttachmentsBlocked: "含附件的項目無法轉換"
+convertDone: "已轉換為{type}"
+convertDoneDetail: "原項目在垃圾桶中。"
+convertTrashFailed: "已轉換，但原項目未能移到垃圾桶"
+convertKeepTitle: "保留原項目？"
+convertKeepMessage: "「{name}」現已儲存為{type}。原項目可以留在密碼庫中，也可以移到垃圾桶，之後仍可還原。"
+convertKeepAction: "保留"
+convertKeptDetail: "已保留原項目。"
+convertSuggested: "{count, plural, other {已從備註中擷取 # 個值}}"
+convertSuggestedDetail: "儲存前請檢查。備註保持不變。"
 renameFolderTitle: 重新命名資料夾
 folderName: 資料夾名稱
 folderNameRequired: 資料夾名稱不能為空白。

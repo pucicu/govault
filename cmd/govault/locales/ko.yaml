@@ -441,6 +441,22 @@ trashSomeNotDeleted: "일부 항목을 삭제할 수 없습니다: {reason}"
 passkeysNotCopied: 패스키는 복사되지 않습니다
 passkeysNotCopiedDetail: 복제본에는 패스키를 제외한 로그인 정보만 포함됩니다.
 cloneName: "{name} (복사본)"
+convertTo: "다른 유형으로 변환"
+convertItem: "항목 변환"
+convertTitle: "‘{name}’을(를) {type}(으)로 변환할까요?"
+convertMessage: "GoVault가 이 항목의 이름, 메모, 사용자 지정 필드, 폴더를 가진 {type} 유형의 새 항목을 만듭니다. 그다음 이 항목을 유지할지 휴지통으로 이동할지 선택합니다."
+convertLosesData: "{type} 유형의 정보, 비밀번호 기록, 연결된 사용자 지정 필드는 옮겨지지 않습니다. 이 정보는 이 항목에 남아 있습니다."
+convertAction: "변환"
+convertAttachmentsBlocked: "첨부 파일이 있는 항목은 변환할 수 없습니다"
+convertDone: "{type}(으)로 변환됨"
+convertDoneDetail: "이전 항목은 휴지통에 있습니다."
+convertTrashFailed: "변환했지만 이전 항목을 휴지통으로 이동하지 못했습니다"
+convertKeepTitle: "이전 항목을 유지할까요?"
+convertKeepMessage: "‘{name}’이(가) 이제 {type}(으)로 저장되었습니다. 이전 항목은 보관함에 그대로 두거나, 복원할 수 있는 휴지통으로 이동할 수 있습니다."
+convertKeepAction: "유지"
+convertKeptDetail: "이전 항목을 유지했습니다."
+convertSuggested: "{count, plural, other {메모에서 값 #개를 가져왔습니다}}"
+convertSuggestedDetail: "저장하기 전에 확인하세요. 메모는 변경되지 않습니다."
 renameFolderTitle: 폴더 이름 변경
 folderName: 폴더 이름
 folderNameRequired: 폴더 이름을 입력하세요.

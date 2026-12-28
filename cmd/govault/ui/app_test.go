@@ -55,8 +55,10 @@ type mockVaultService struct {
 	// localCopyFails makes saves succeed on the "server" but report a
 	// failed local copy, as state.Service does when the snapshot write fails.
 	localCopyFails bool
-	creates        int
-	moveCalls      int
+	// softDeleteErr, when set, is what SoftDeleteCipher returns.
+	softDeleteErr error
+	creates       int
+	moveCalls     int
 
 	syncErrs  []error
 	syncCalls int
@@ -435,6 +437,9 @@ func (m *mockVaultService) SaveCipher(_ context.Context, c *state.Cipher) (*stat
 func (m *mockVaultService) SoftDeleteCipher(_ context.Context, id string) error {
 	m.mu.Lock()
 	defer m.mu.Unlock()
+	if m.softDeleteErr != nil {
+		return m.softDeleteErr
+	}
 	c, ok := m.ciphers[id]
 	if !ok {
 		return state.ErrCipherNotFound

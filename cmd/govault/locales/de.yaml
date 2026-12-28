@@ -441,6 +441,22 @@ trashSomeNotDeleted: "Einige Einträge konnten nicht gelöscht werden: {reason}"
 passkeysNotCopied: Passkeys werden nicht kopiert
 passkeysNotCopiedDetail: Die Kopie enthält die Zugangsdaten ohne den Passkey.
 cloneName: "{name} (Kopie)"
+convertTo: "Umwandeln in"
+convertItem: "Eintrag umwandeln"
+convertTitle: "„{name}“ in {type} umwandeln?"
+convertMessage: "GoVault legt einen neuen Eintrag vom Typ {type} an und übernimmt Name, Notizen, benutzerdefinierte Felder und Ordner. Danach wählst du, ob dieser Eintrag behalten oder in den Papierkorb verschoben wird."
+convertLosesData: "Die Angaben des Typs {type}, der Passwortverlauf und verknüpfte benutzerdefinierte Felder werden nicht übernommen. Sie bleiben in diesem Eintrag erhalten."
+convertAction: "Umwandeln"
+convertAttachmentsBlocked: "Einträge mit Anhängen können nicht umgewandelt werden"
+convertDone: "In {type} umgewandelt"
+convertDoneDetail: "Der bisherige Eintrag liegt im Papierkorb."
+convertTrashFailed: "Umgewandelt, aber der bisherige Eintrag wurde nicht in den Papierkorb verschoben"
+convertKeepTitle: "Bisherigen Eintrag behalten?"
+convertKeepMessage: "„{name}“ ist jetzt als {type} gespeichert. Der bisherige Eintrag kann im Tresor bleiben oder in den Papierkorb verschoben werden, aus dem er sich wiederherstellen lässt."
+convertKeepAction: "Behalten"
+convertKeptDetail: "Der bisherige Eintrag wurde behalten."
+convertSuggested: "{count, plural, one {# Wert aus den Notizen übernommen} other {# Werte aus den Notizen übernommen}}"
+convertSuggestedDetail: "Bitte vor dem Speichern prüfen. Die Notizen bleiben unverändert."
 renameFolderTitle: Ordner umbenennen
 folderName: Ordnername
 folderNameRequired: Ordnername ist erforderlich.

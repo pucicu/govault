@@ -128,6 +128,7 @@ func rowMenu(cx *core.Scope, m *AppModel, id string, at core.Point) {
 		items = append(items,
 			desktop.MenuItem{Label: locales.Edit(cx), Disabled: offline || !m.canEditItem(c), OnSelect: func() { m.StartEditCipher(cx) }},
 			desktop.MenuItem{Label: locales.Clone(cx), Disabled: !m.CanClone(c), OnSelect: func() { m.CloneActive(cx) }},
+			desktop.MenuItem{Label: locales.ConvertTo(cx), Disabled: len(c.Attachments) == 0 && !m.CanConvert(c), Items: m.convertMenu(cx, c)},
 			desktop.MenuItem{Label: favoriteLabel(cx, c), Disabled: offline || readOnly || !m.CanFavorite(c), OnSelect: m.ToggleFavorite},
 			desktop.MenuItem{Separator: true},
 		)

@@ -441,6 +441,22 @@ trashSomeNotDeleted: "一部のアイテムを削除できませんでした：{
 passkeysNotCopied: パスキーはコピーされません
 passkeysNotCopiedDetail: 複製にはログイン情報のみ含まれ、パスキーは含まれません。
 cloneName: "{name}（コピー）"
+convertTo: "種類を変換"
+convertItem: "アイテムを変換"
+convertTitle: "「{name}」を{type}に変換しますか？"
+convertMessage: "GoVault はこのアイテムの名前、メモ、カスタムフィールド、フォルダーを引き継いだ {type} の新しいアイテムを作成します。その後、このアイテムを残すか、ごみ箱に移動するかを選びます。"
+convertLosesData: "{type} 固有の情報、パスワード履歴、リンクされたカスタムフィールドは引き継がれません。これらはこのアイテムに残ります。"
+convertAction: "変換"
+convertAttachmentsBlocked: "添付ファイルのあるアイテムは変換できません"
+convertDone: "{type}に変換しました"
+convertDoneDetail: "元のアイテムはごみ箱にあります。"
+convertTrashFailed: "変換しましたが、元のアイテムをごみ箱に移動できませんでした"
+convertKeepTitle: "元のアイテムを残しますか？"
+convertKeepMessage: "「{name}」を{type}として保存しました。元のアイテムは保管庫に残すか、復元可能なごみ箱に移動できます。"
+convertKeepAction: "残す"
+convertKeptDetail: "元のアイテムを残しました。"
+convertSuggested: "{count, plural, other {メモから # 件の値を取り込みました}}"
+convertSuggestedDetail: "保存する前に確認してください。メモは変更されません。"
 renameFolderTitle: フォルダー名を変更
 folderName: フォルダー名
 folderNameRequired: フォルダー名を入力してください。

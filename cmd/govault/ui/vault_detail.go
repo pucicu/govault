@@ -723,6 +723,24 @@ func detailHeader(cx *core.Scope, m *AppModel, c *state.Cipher, isTrash bool, of
 					}}}
 				},
 			},
+			core.Func(func(cx *core.Scope) core.Node {
+				ref := new(core.Ref)
+				return core.View{Ref: ref, Children: []core.Node{ui.IconButton{
+					TestID:   "detail-convert",
+					Icon:     lucide.ArrowLeftRight,
+					Label:    locales.ConvertItem(cx),
+					Size:     28,
+					IconSize: 15,
+					Tint:     func() core.Color { return themeColor(cx, "gv-fg2") },
+					Disabled: func() bool { return !m.CanConvert(c) && len(c.Attachments) == 0 },
+					OnPress: func() {
+						if b, ok := ref.Bounds(); ok && b.Size.Height > 0 {
+							at := core.Point{X: b.Origin.X, Y: b.Origin.Y + b.Size.Height}
+							desktop.PopupMenu(cx, m.convertMenu(cx, c), at, nil)
+						}
+					},
+				}}}
+			}),
 			ui.IconButton{
 				TestID:   "detail-clone",
 				Icon:     lucide.CopyPlus,
