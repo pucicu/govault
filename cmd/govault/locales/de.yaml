@@ -775,6 +775,7 @@ promptAutomaticallyDetail: "Fragt {method} sofort beim Öffnen des gesperrten Fe
 
 openGoVault: GoVault öffnen
 checkForUpdatesMenu: Nach Updates suchen…
+settingsMenu: Einstellungen…
 syncNowMenu: Jetzt synchronisieren
 lockNow: Jetzt sperren
 quitGoVault: GoVault beenden

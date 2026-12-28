@@ -775,6 +775,7 @@ promptAutomaticallyDetail: "Запрашивать {method} сразу при о
 
 openGoVault: Открыть GoVault
 checkForUpdatesMenu: Проверить обновления…
+settingsMenu: Настройки…
 syncNowMenu: Синхронизировать
 lockNow: Заблокировать
 quitGoVault: Завершить GoVault

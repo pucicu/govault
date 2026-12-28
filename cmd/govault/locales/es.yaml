@@ -775,6 +775,7 @@ promptAutomaticallyDetail: "Solicitar {method} en cuanto se abra la ventana bloq
 
 openGoVault: Abrir GoVault
 checkForUpdatesMenu: Buscar actualizaciones…
+settingsMenu: Ajustes…
 syncNowMenu: Sincronizar ahora
 lockNow: Bloquear ahora
 quitGoVault: Salir de GoVault

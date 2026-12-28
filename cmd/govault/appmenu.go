@@ -8,13 +8,21 @@ import (
 	"github.com/txchen/govault/cmd/govault/locales"
 )
 
+// settingsMenu is the app menu's Settings item on macOS. Open runs when it
+// is chosen; Available, read inside the menu's effect, says whether it is
+// enabled, so the menu follows it as it changes.
+type settingsMenu struct {
+	Open      func()
+	Available func() bool
+}
+
 // installApplicationMenu sets the menu bar for goos, again in each
 // language the app shows as it changes. accounts, when not nil, gives the
 // items of an Account menu, which is left out while it gives none.
-func installApplicationMenu(app *core.Scope, goos string, checkUpdates func(), accounts func() []desktop.MenuItem) {
+func installApplicationMenu(app *core.Scope, goos string, checkUpdates func(), settings *settingsMenu, accounts func() []desktop.MenuItem) {
 	app.Effect(func() {
 		msgs := locales.For(app)
-		menu := applicationMenu(msgs, goos, checkUpdates)
+		menu := applicationMenu(msgs, goos, checkUpdates, settings)
 		if accounts != nil {
 			if items := accounts(); len(items) > 0 {
 				at := len(menu)
@@ -37,7 +45,10 @@ func installApplicationMenu(app *core.Scope, goos string, checkUpdates func(), a
 // down the responder chain exactly as NSGo's default menu does. Elsewhere the
 // window draws the menu bar itself; it stays hidden until Alt (see
 // OpenMainWindow), so it only offers the app items.
-func applicationMenu(msgs locales.Messages, goos string, checkUpdates func()) []desktop.MenuItem {
+//
+// settings, when not nil, adds Settings… with ⌘, after About on macOS, as
+// macOS apps place it.
+func applicationMenu(msgs locales.Messages, goos string, checkUpdates func(), settings *settingsMenu) []desktop.MenuItem {
 	update := desktop.MenuItem{Label: msgs.CheckForUpdatesMenu(), OnSelect: checkUpdates}
 	if goos != "darwin" {
 		return []desktop.MenuItem{{Label: "GoVault", Items: []desktop.MenuItem{
@@ -46,10 +57,17 @@ func applicationMenu(msgs locales.Messages, goos string, checkUpdates func()) []
 			{Role: desktop.MenuQuit},
 		}}}
 	}
+	app := []desktop.MenuItem{{Role: desktop.MenuAbout}, {Separator: true}}
+	if settings != nil {
+		app = append(app, desktop.MenuItem{
+			Label:    msgs.SettingsMenu(),
+			Shortcut: "mod+,",
+			Disabled: settings.Available != nil && !settings.Available(),
+			OnSelect: settings.Open,
+		}, desktop.MenuItem{Separator: true})
+	}
 	return []desktop.MenuItem{
-		{Label: "GoVault", Items: []desktop.MenuItem{
-			{Role: desktop.MenuAbout},
-			{Separator: true},
+		{Label: "GoVault", Items: append(app, []desktop.MenuItem{
 			update,
 			{Separator: true},
 			{Role: desktop.MenuHide},
@@ -57,7 +75,7 @@ func applicationMenu(msgs locales.Messages, goos string, checkUpdates func()) []
 			{Role: desktop.MenuShowAll},
 			{Separator: true},
 			{Role: desktop.MenuQuit},
-		}},
+		}...)},
 		{Label: msgs.EditMenu(), Items: []desktop.MenuItem{
 			{Role: desktop.MenuUndo},
 			{Role: desktop.MenuRedo},

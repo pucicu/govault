@@ -164,11 +164,9 @@ func bindMainWindowShortcuts(cx *core.Scope, m *AppModel) {
 			m.SyncNow(false)
 		}
 	})
-	cx.OnKeyWith("mod+,", core.KeyOptions{When: core.KeyAlways}, func() {
-		if m.LockState.Get() == state.StatusUnlocked {
-			m.GuardDirty(cx, func() { m.Route.Set(RouteSettings) })
-		}
-	})
+	// On macOS the app menu's Settings… item takes ⌘, first; this handler
+	// serves Windows and Linux.
+	cx.OnKeyWith("mod+,", core.KeyOptions{When: core.KeyAlways}, m.OpenSettings)
 	for _, key := range []string{"backspace", "delete"} {
 		cx.OnKeyWith(key, core.KeyOptions{When: core.KeyNotEditing, FocusWithin: &m.listRef}, func() {
 			if m.LockState.Get() == state.StatusUnlocked && m.Route.Get() == RouteVault && !m.draggingItems() {

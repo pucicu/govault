@@ -115,6 +115,24 @@ func (m *AppModel) GoForward(cx *core.Scope) { m.navigate(cx, 1) }
 func (m *AppModel) GoBackFromSystem()    { m.navigate(m.navScope(), -1) }
 func (m *AppModel) GoForwardFromSystem() { m.navigate(m.navScope(), 1) }
 
+// CanOpenSettings says whether Settings can be shown: only while the vault
+// is unlocked, as the sidebar that leads there.
+func (m *AppModel) CanOpenSettings() bool {
+	return m.LockState.Get() == state.StatusUnlocked
+}
+
+// OpenSettings shows Settings, after asking about unsaved edits, while the
+// vault is unlocked; it does nothing otherwise.
+func (m *AppModel) OpenSettings() {
+	if !m.CanOpenSettings() {
+		return
+	}
+	m.GuardDirty(m.navScope(), func() {
+		m.ResetIdleTimer()
+		m.Route.Set(RouteSettings)
+	})
+}
+
 func (m *AppModel) navScope() *core.Scope {
 	if m.windowScope != nil {
 		return m.windowScope

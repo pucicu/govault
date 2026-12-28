@@ -775,6 +775,7 @@ promptAutomaticallyDetail: "Demander {method} dès l’ouverture de la fenêtre 
 
 openGoVault: Ouvrir GoVault
 checkForUpdatesMenu: Rechercher des mises à jour…
+settingsMenu: Réglages…
 syncNowMenu: Synchroniser maintenant
 lockNow: Verrouiller maintenant
 quitGoVault: Quitter GoVault

@@ -27,7 +27,7 @@ func TestSidebarSectionsRememberCollapseState(t *testing.T) {
 			rows     []string
 		}{
 			{"id:sidebar-categories-toggle", categories, []string{"type-login", "type-card", "type-identity", "type-note", "type-ssh", "type-bank-account", "type-drivers-license", "type-passport"}},
-			{"id:sidebar-tools-toggle", tools, []string{"generator", "health", "archive", "trash", "settings"}},
+			{"id:sidebar-tools-toggle", tools, []string{"generator", "health", "archive", "trash"}},
 		} {
 			p := app.Find(section.id).Props
 			if !p.Expandable || p.Expanded != section.expanded {
@@ -41,6 +41,9 @@ func TestSidebarSectionsRememberCollapseState(t *testing.T) {
 					t.Fatalf("sidebar-%s: want visible=%v", row, section.expanded)
 				}
 			}
+		}
+		if !app.Exists("id:sidebar-settings") {
+			t.Fatal("Settings is hidden; it must stay visible whatever the sections show")
 		}
 	}
 

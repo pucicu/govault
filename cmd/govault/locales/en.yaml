@@ -1182,6 +1182,9 @@ promptAutomaticallyDetail: "Ask for {method} as soon as the locked window opens.
 
 openGoVault: Open GoVault
 checkForUpdatesMenu: Check for Updates…
+settingsMenu:
+  message: Settings…
+  description: The macOS app menu item that opens Settings (⌘,).
 syncNowMenu:
   message: Sync Now
   description: The tray menu item that syncs the vault (verb).

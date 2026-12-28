@@ -30,7 +30,7 @@ func roles(items []desktop.MenuItem) map[desktop.MenuRole]bool {
 }
 
 func TestApplicationMenuKeepsStandardRoles(t *testing.T) {
-	mac := roles(applicationMenu(locales.In("en"), "darwin", func() {}))
+	mac := roles(applicationMenu(locales.In("en"), "darwin", func() {}, nil))
 	for _, r := range []desktop.MenuRole{
 		desktop.MenuAbout, desktop.MenuHide, desktop.MenuHideOthers, desktop.MenuShowAll, desktop.MenuQuit,
 		desktop.MenuUndo, desktop.MenuRedo, desktop.MenuCut, desktop.MenuCopy, desktop.MenuPaste, desktop.MenuSelectAll,
@@ -41,7 +41,7 @@ func TestApplicationMenuKeepsStandardRoles(t *testing.T) {
 		}
 	}
 	for _, goos := range []string{"linux", "windows"} {
-		menu := applicationMenu(locales.In("en"), goos, func() {})
+		menu := applicationMenu(locales.In("en"), goos, func() {}, nil)
 		if len(menu) != 1 || roles(menu)[desktop.MenuCopy] {
 			t.Fatalf("%s menu = %+v, want only the app items", goos, menu)
 		}
@@ -53,7 +53,7 @@ func TestCheckForUpdatesWhileLoggedOutAndShortcutsKept(t *testing.T) {
 		checks, copies, closings := 0, 0, 0
 		var model *govaultui.AppModel
 		app := nsgotest.StartApp(t, func(cx *core.Scope) {
-			installApplicationMenu(cx, "darwin", func() { checks++ }, nil)
+			installApplicationMenu(cx, "darwin", func() { checks++ }, nil, nil)
 			cx.SetMainView(func(cx *core.Scope) core.Node {
 				model = govaultui.NewAppModel(cx, demo.NewService(status), govaultui.PlatformHooks{
 					PrefsKey:   "govault.menu-test",
@@ -90,7 +90,7 @@ func TestMenusFollowTheLanguage(t *testing.T) {
 	checks := 0
 	var shell *DesktopShell
 	app := nsgotest.StartApp(t, func(cx *core.Scope) {
-		installApplicationMenu(cx, "darwin", func() { checks++ }, nil)
+		installApplicationMenu(cx, "darwin", func() { checks++ }, nil, nil)
 		cx.SetMainView(func(cx *core.Scope) core.Node {
 			model := govaultui.NewAppModel(cx, demo.NewService(state.StatusUnlocked), govaultui.PlatformHooks{PrefsKey: "govault.menu-language-test"})
 			shell = &DesktopShell{scope: cx, model: model}
@@ -140,7 +140,7 @@ func TestAccountMenuInMenuBarAndTray(t *testing.T) {
 			shell = &DesktopShell{scope: cx, model: model}
 			return govaultui.MainWindowView(cx, model)
 		})
-		installApplicationMenu(cx, "darwin", func() {}, func() []desktop.MenuItem { return shell.model.AccountMenuItems() })
+		installApplicationMenu(cx, "darwin", func() {}, nil, func() []desktop.MenuItem { return shell.model.AccountMenuItems() })
 	}, nsgotest.Environment(core.Environment{OS: core.OSMacOS, Idiom: core.IdiomDesktop, Locale: "en-US"}), nsgotest.Size(1100, 720))
 
 	en := locales.In("en")
@@ -159,7 +159,7 @@ func TestAccountMenuInMenuBarAndTray(t *testing.T) {
 	if len(tray) != 4 || tray[0] != "alice@example.com (bitwarden.com)" || tray[3] != en.AddAccount() {
 		t.Fatalf("tray Account menu = %q", tray)
 	}
-	if menu := applicationMenu(en, "darwin", func() {}); menu[len(menu)-1].Role != desktop.MenuWindowMenu {
+	if menu := applicationMenu(en, "darwin", func() {}, nil); menu[len(menu)-1].Role != desktop.MenuWindowMenu {
 		t.Fatal("the Window menu is no longer last")
 	}
 }
@@ -174,7 +174,7 @@ func TestApplicationMenuTracksUnlockedAccountAndSavedMembership(t *testing.T) {
 			SwitchAccount: func(string) (*govaultui.AccountSnapshotMeta, error) { panic("unexpected selection") },
 		})
 		shell.model.SyncAccountMetaFromSnapshot()
-		installApplicationMenu(cx, "darwin", func() {}, shell.accountMenu)
+		installApplicationMenu(cx, "darwin", func() {}, nil, shell.accountMenu)
 	}, nsgotest.Environment(core.Environment{OS: core.OSMacOS, Locale: "en-US"}))
 	items := func() []nsgotest.MenuItem {
 		for _, item := range testApp.Menu {
@@ -248,5 +248,62 @@ func TestListAccountSnapshotsHandlesGlobDirAndTieBreaks(t *testing.T) {
 	got = lister()
 	if len(got) != 1 || got[0].AccountID != "acct-b" {
 		t.Fatalf("after deleting acct-a, lister = %+v, want [acct-b]", got)
+	}
+}
+
+func settingsItem(menu []desktop.MenuItem, label string) *desktop.MenuItem {
+	for i := range menu[0].Items {
+		if menu[0].Items[i].Label == label {
+			return &menu[0].Items[i]
+		}
+	}
+	return nil
+}
+
+func TestSettingsMenuItemOnMacOS(t *testing.T) {
+	en := locales.In("en")
+	available := false
+	settings := &settingsMenu{Open: func() {}, Available: func() bool { return available }}
+	item := settingsItem(applicationMenu(en, "darwin", func() {}, settings), en.SettingsMenu())
+	if item == nil {
+		t.Fatal("macOS app menu lacks Settings…")
+	}
+	if item.Shortcut != "mod+," || !item.Disabled {
+		t.Fatalf("locked: shortcut=%q disabled=%v, want mod+, and disabled", item.Shortcut, item.Disabled)
+	}
+	available = true
+	if item := settingsItem(applicationMenu(en, "darwin", func() {}, settings), en.SettingsMenu()); item == nil || item.Disabled {
+		t.Fatal("Settings… is disabled while settings are available")
+	}
+	for _, goos := range []string{"linux", "windows"} {
+		if settingsItem(applicationMenu(en, goos, func() {}, settings), en.SettingsMenu()) != nil {
+			t.Fatalf("%s menu shows Settings…; there the sidebar and the shortcut lead to it", goos)
+		}
+	}
+}
+
+func TestSettingsMenuOpensSettings(t *testing.T) {
+	for _, status := range []state.LockStatus{state.StatusLocked, state.StatusUnlocked} {
+		var model *govaultui.AppModel
+		app := nsgotest.StartApp(t, func(cx *core.Scope) {
+			model = govaultui.NewAppModel(cx, demo.NewService(status), govaultui.PlatformHooks{PrefsKey: "govault.menu-settings-test"})
+			installApplicationMenu(cx, "darwin", func() {}, &settingsMenu{Open: model.OpenSettings, Available: model.CanOpenSettings}, nil)
+			cx.SetMainView(func(cx *core.Scope) core.Node {
+				model.MainWinVisible.Set(true)
+				model.RefreshVaultData()
+				return govaultui.MainWindowView(cx, model)
+			})
+		}, nsgotest.Environment(core.Environment{OS: core.OSMacOS, Idiom: core.IdiomDesktop, Locale: "en-US"}), nsgotest.Size(1100, 720))
+		app.Settle()
+		if status != state.StatusUnlocked {
+			app.Post(model.OpenSettings)
+			app.Settle()
+			if app.Exists("id:settings-view") {
+				t.Fatal("OpenSettings showed Settings while the vault is locked")
+			}
+			continue
+		}
+		app.ChooseMenu("GoVault", locales.In("en").SettingsMenu())
+		app.WaitFor("id:settings-view", 2*time.Second)
 	}
 }
