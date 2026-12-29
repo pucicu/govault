@@ -1015,3 +1015,26 @@ github.com/nsgo-dev/nsgo/base/textview/locales:
   alertImportant: 重要
   alertWarning: 警告
   alertCaution: 注意
+browserLoginsSaved: "{count, plural, other {已儲存來自 Firefox 的 # 筆登入資訊}}"
+browserLoginsSavedDetail: "這些是在 GoVault 關閉期間於瀏覽器中儲存的。"
+browserLoginsFailed: "部分來自 Firefox 的登入資訊尚未能儲存"
+
+# Browser extension setting
+
+browserSection: "瀏覽器"
+firefoxExtension: "Firefox 擴充功能"
+firefoxExtensionDetail: "讓 Firefox 的 GoVault 擴充功能填入登入資訊並以 Touch ID 解鎖。開啟後，此 App 中的輔助程式會註冊到 Firefox。"
+firefoxExtensionOther: "Firefox 目前使用另一個輔助程式：{path}"
+firefoxExtensionFailed: "無法變更 Firefox 中的註冊"
+
+# Self-built copy and official releases
+
+selfBuiltDetail: "在此建置的副本，帶有自己的附加功能，例如 Firefox 擴充功能。它不會安裝官方更新，因為官方更新會移除這些功能。"
+checkOfficialRelease: "檢查官方版本"
+openReleasePage: "開啟發行頁面"
+officialChecks: "每天檢查官方版本"
+officialChecksDetail: "僅提示；不會下載或安裝任何內容。"
+officialReleaseOut: "GoVault {version} 已發行"
+officialReleaseHowTo: "請勿安裝官方套件。請將新程式碼合併到此副本，並用 scripts/build-app-local.sh 重新建置，以保留附加功能。"
+officialUpToDate: "沒有更新的官方版本。"
+officialCheckFailed: "無法檢查官方版本"

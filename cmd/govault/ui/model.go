@@ -44,7 +44,13 @@ type PlatformHooks struct {
 	ReleaseSecureInput   func(force bool)
 	SleepLockSupported   bool
 	Favicons             *FaviconStore
-	DiscoverSnapshot     func(preferredAccountID string) *AccountSnapshotMeta
+	// UploadBrowserLogins saves the logins the browser helper queued to
+	// the server and reports how many; nil when there is no helper.
+	UploadBrowserLogins func(ctx context.Context) (int, error)
+	// Synced runs after every successful sync, also one that found
+	// nothing new, so the browser helper can show when it was.
+	Synced           func()
+	DiscoverSnapshot func(preferredAccountID string) *AccountSnapshotMeta
 	// ListAccounts and SwitchAccount offer the accounts with a vault on
 	// this device; nil hides the account switcher.
 	ListAccounts           func() []AccountSnapshotMeta
@@ -66,6 +72,12 @@ type PlatformHooks struct {
 	HasPersistentHello     func(accountID string) bool
 	SessionKeyAvailable    func(string) bool
 	ClearSessionKey        func()
+	// OfficialReleases is set in a self-built copy, which does not take
+	// official updates; nil where the updater updates the app.
+	OfficialReleases OfficialReleases
+	// BrowserExtension registers the bundled Firefox helper; nil where
+	// the app does not carry it.
+	BrowserExtension BrowserExtension
 	// CommandLineTool installs the bundled gv command; nil where the app
 	// does not manage it (only macOS does).
 	CommandLineTool CommandLineTool
@@ -88,6 +100,9 @@ type SSHAgentHost interface {
 }
 
 type AppModel struct {
+	// uploadingBrowserLogins is set while UploadBrowserLogins runs.
+	uploadingBrowserLogins bool
+
 	Scope *core.Scope
 	Core  DesktopVault
 	Hooks PlatformHooks
@@ -118,6 +133,8 @@ type AppModel struct {
 	BiometricKind     *core.Signal[core.BiometricKind]
 	BiometricHardware *core.Signal[bool]
 
+	BrowserExtension    *core.Signal[BrowserExtensionState]
+	OfficialRelease     *core.Signal[OfficialReleaseState]
 	CommandLineTool     *core.Signal[clitool.Report]
 	CommandLineToolBusy *core.Signal[bool]
 
@@ -342,6 +359,8 @@ func NewAppModel(app *core.Scope, coreSvc DesktopVault, hooks PlatformHooks) *Ap
 		Route:               core.NewSignal(app, RouteVault),
 		BiometricKind:       core.NewSignal(app, core.BiometricNone),
 		BiometricHardware:   core.NewSignal(app, false),
+		BrowserExtension:    core.NewSignal(app, BrowserExtensionState{}),
+		OfficialRelease:     core.NewSignal(app, OfficialReleaseState{}),
 		CommandLineTool:     core.NewSignal(app, clitool.Report{}),
 		CommandLineToolBusy: core.NewSignal(app, false),
 		LoginServer:         core.NewSignal(app, p.ServerURL),

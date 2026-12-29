@@ -156,6 +156,10 @@ func SettingsView(cx *core.Scope, m *AppModel) core.Node {
 						When: func() bool { return m.Hooks.CommandLineTool != nil },
 						Then: func(cx *core.Scope) core.Node { return commandLineSection(m) },
 					},
+					core.Show{
+						When: func() bool { return m.Hooks.BrowserExtension != nil },
+						Then: func(cx *core.Scope) core.Node { return browserExtensionSection(m) },
+					},
 					section(locales.Backup(cx), card(
 						settingsRow(
 							locales.ExportBackup(cx),
@@ -305,19 +309,24 @@ func SettingsView(cx *core.Scope, m *AppModel) core.Node {
 						}
 						return card(rows...)
 					})),
-					section(locales.About(cx), card(
-						settingsRow(
-							locales.AppVersion(cx, appVersionLabel(cx)),
-							locales.UpdatesSigned(cx),
-							ui.Button{
-								TestID:  "settings-check-updates",
-								Text:    locales.CheckForUpdates(cx),
-								Icon:    lucide.RefreshCw,
-								Variant: ui.ButtonSecondary,
-								OnPress: func() { updater.Check(cx) },
-							},
-						),
-					)),
+					section(locales.About(cx), core.Dynamic(func(cx *core.Scope) core.Node {
+						if m.Hooks.OfficialReleases != nil {
+							return card(officialReleaseRows(cx, m)...)
+						}
+						return card(
+							settingsRow(
+								locales.AppVersion(cx, appVersionLabel(cx)),
+								locales.UpdatesSigned(cx),
+								ui.Button{
+									TestID:  "settings-check-updates",
+									Text:    locales.CheckForUpdates(cx),
+									Icon:    lucide.RefreshCw,
+									Variant: ui.ButtonSecondary,
+									OnPress: func() { updater.Check(cx) },
+								},
+							),
+						)
+					})),
 				},
 			},
 		},

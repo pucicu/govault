@@ -20,12 +20,14 @@ import (
 )
 
 type mockVaultService struct {
-	mu       sync.RWMutex
-	status   state.LockStatus
-	password string
-	ciphers  map[string]*state.Cipher
-	order    []string
-	folders  []state.Folder
+	// userKeyErr fails UnlockWithUserKey, as a key that does not fit.
+	userKeyErr error
+	mu         sync.RWMutex
+	status     state.LockStatus
+	password   string
+	ciphers    map[string]*state.Cipher
+	order      []string
+	folders    []state.Folder
 
 	twoFactorCode string
 	// twoFactorProvider is the method twoFactorCode is for, and
@@ -292,6 +294,9 @@ func (m *mockVaultService) UnlockWithPassword(_ context.Context, pw []byte) erro
 func (m *mockVaultService) UnlockWithUserKey(_ context.Context, _ *crypto.SymmetricKey) error {
 	m.mu.Lock()
 	defer m.mu.Unlock()
+	if m.userKeyErr != nil {
+		return m.userKeyErr
+	}
 	m.status = state.StatusUnlocked
 	return nil
 }

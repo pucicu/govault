@@ -1078,3 +1078,26 @@ github.com/nsgo-dev/nsgo/base/textview/locales:
   alertImportant: Importante
   alertWarning: Advertencia
   alertCaution: Precaución
+browserLoginsSaved: "{count, plural, one {Se guardó # inicio de sesión de Firefox} other {Se guardaron # inicios de sesión de Firefox}}"
+browserLoginsSavedDetail: "Se guardaron en el navegador mientras GoVault estaba cerrado."
+browserLoginsFailed: "Algunos inicios de sesión de Firefox aún no se pudieron guardar"
+
+# Browser extension setting
+
+browserSection: "Navegador"
+firefoxExtension: "Extensión de Firefox"
+firefoxExtensionDetail: "Permite que la extensión de GoVault para Firefox rellene inicios de sesión y desbloquee con Touch ID. Al activarla, el programa auxiliar de esta app se registra en Firefox."
+firefoxExtensionOther: "Firefox usa ahora otro programa auxiliar: {path}"
+firefoxExtensionFailed: "No se pudo cambiar el registro en Firefox"
+
+# Self-built copy and official releases
+
+selfBuiltDetail: "Una copia compilada aquí con añadidos propios, como la extensión de Firefox. No instala actualizaciones oficiales, que los eliminarían."
+checkOfficialRelease: "Buscar versión oficial"
+openReleasePage: "Abrir página de la versión"
+officialChecks: "Buscar versiones oficiales a diario"
+officialChecksDetail: "Solo un aviso; no se descarga ni instala nada."
+officialReleaseOut: "Ya está disponible GoVault {version}"
+officialReleaseHowTo: "No instales el paquete oficial. Incorpora el código nuevo a esta copia y vuelve a compilarla con scripts/build-app-local.sh para conservar los añadidos."
+officialUpToDate: "No hay una versión oficial más reciente."
+officialCheckFailed: "No se pudieron buscar versiones oficiales"

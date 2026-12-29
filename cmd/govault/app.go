@@ -10,11 +10,12 @@ import (
 
 	"github.com/nsgo-dev/nsgo/core"
 	"github.com/nsgo-dev/nsgo/desktop"
-	"github.com/nsgo-dev/nsgo/updater"
 
 	"github.com/txchen/govault/cmd/govault/locales"
 	govaultui "github.com/txchen/govault/cmd/govault/ui"
+	"github.com/txchen/govault/internal/vaultcore/applink"
 	"github.com/txchen/govault/internal/vaultcore/keyring"
+	"github.com/txchen/govault/internal/vaultcore/pending"
 	"github.com/txchen/govault/internal/vaultcore/state"
 	"github.com/txchen/govault/internal/vaultcore/store"
 )
@@ -40,6 +41,9 @@ type DesktopShell struct {
 	sshAgent  *sshAgentHost
 	service   *state.Service
 	model     *govaultui.AppModel
+	// browserLink shares the unlock with the Firefox helper; nil when
+	// this build cannot verify the helper.
+	browserLink *applink.Server
 
 	mainWin     *desktop.Window
 	windowScope *core.Scope
@@ -99,6 +103,7 @@ func NewDesktopShell(app *core.Scope, demoMode bool) *DesktopShell {
 			if shell.service.AuthAttempt() != attempt {
 				return
 			}
+			shell.notifyBrowserState()
 			if st != state.StatusUnlocked {
 				if m := shell.model; m != nil {
 					m.RevokePending()
@@ -126,6 +131,7 @@ func NewDesktopShell(app *core.Scope, demoMode bool) *DesktopShell {
 			})
 		},
 		OnVaultUpdated: func() {
+			shell.notifyBrowserSynced()
 			attempt := shell.service.AuthAttempt()
 			app.Post(func() {
 				if shell.model != nil && shell.service.AuthAttempt() == attempt && shell.model.LockState.Get() == state.StatusUnlocked {
@@ -138,6 +144,7 @@ func NewDesktopShell(app *core.Scope, demoMode bool) *DesktopShell {
 		panic(err)
 	}
 	shell.service = svc
+	shell.startBrowserLink()
 
 	hooks := shell.platformHooks(secrets)
 	hooks.LocalUnlock = svc
@@ -198,6 +205,10 @@ func (s *DesktopShell) platformHooks(secrets store.SecretStore) govaultui.Platfo
 		ReleaseSecureInput: ReleaseSecureInput,
 		SleepLockSupported: sleepLockSupported,
 		Favicons:           s.favicons,
+		UploadBrowserLogins: func(ctx context.Context) (int, error) {
+			return pending.Upload(ctx, s.dataDir, s.service)
+		},
+		Synced: s.notifyBrowserSynced,
 	}
 	if s.sshAgent != nil {
 		hooks.SSHAgent = s.sshAgent
@@ -208,6 +219,14 @@ func (s *DesktopShell) platformHooks(secrets store.SecretStore) govaultui.Platfo
 			hooks.CommandLineTool = tool
 		}
 	}
+	if helper, ok := newFirefoxHelper(); ok {
+		helper.followMovedApp()
+		hooks.BrowserExtension = helper
+		// Only scripts/build-app-local.sh puts the helper in the bundle,
+		// and it builds without the updater: such a copy looks for
+		// official releases itself and only says that one is out.
+		hooks.OfficialReleases = newGitHubReleases()
+	}
 	return hooks
 }
 
@@ -216,7 +235,7 @@ func (s *DesktopShell) finishSetup() {
 	shell := s
 	clip := s.clipboard
 
-	installApplicationMenu(app, runtime.GOOS, func() { updater.Check(app) }, &settingsMenu{
+	installApplicationMenu(app, runtime.GOOS, shell.checkForUpdates, &settingsMenu{
 		Open: func() {
 			shell.OpenMainWindow()
 			shell.model.OpenSettings()
@@ -242,6 +261,8 @@ func (s *DesktopShell) finishSetup() {
 	}); err == nil {
 		app.Cleanup(stop)
 	}
+
+	shell.watchOfficialReleases()
 
 	if stop, err := startMouseNavigation(
 		func() { app.Post(shell.model.GoBackFromSystem) },
@@ -269,7 +290,7 @@ func (s *DesktopShell) trayMenu() []desktop.MenuItem {
 	msgs := locales.For(s.scope)
 	items := []desktop.MenuItem{
 		{Label: msgs.OpenGoVault(), OnSelect: s.OpenMainWindow},
-		{Label: msgs.CheckForUpdatesMenu(), OnSelect: func() { updater.Check(s.scope) }},
+		{Label: msgs.CheckForUpdatesMenu(), OnSelect: s.checkForUpdates},
 		{Separator: true},
 		{
 			Label:    msgs.SyncNowMenu(),

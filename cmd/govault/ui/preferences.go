@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"maps"
 	"strings"
+	"time"
 
 	"github.com/nsgo-dev/nsgo/core"
 	"github.com/txchen/govault/internal/vaultcore/crypto"
@@ -24,8 +25,14 @@ type UserPrefs struct {
 	// system's.
 	Appearance string `json:"appearance,omitempty"`
 	AccountPrefs
-	LockOnSleep           bool                  `json:"lockOnSleep"`
-	ShowFavicons          *bool                 `json:"showFavicons,omitempty"`
+	LockOnSleep  bool  `json:"lockOnSleep"`
+	ShowFavicons *bool `json:"showFavicons,omitempty"`
+	// OfficialChecks turns the search for new official releases on or off
+	// in a self-built copy (nil: on); OfficialNotified is the release last
+	// announced, so it is announced once.
+	OfficialChecks        *bool                 `json:"officialChecks,omitempty"`
+	OfficialNotified      string                `json:"officialNotified,omitempty"`
+	OfficialChecked       time.Time             `json:"officialChecked,omitempty"`
 	ClipboardClearSeconds int                   `json:"clipboardClearSeconds"`
 	LaunchAtLogin         bool                  `json:"launchAtLogin"`
 	HideDockIcon          bool                  `json:"hideDockIcon"`
@@ -87,6 +94,9 @@ func DefaultUserPrefs() UserPrefs {
 }
 
 func (p UserPrefs) FaviconsEnabled() bool { return p.ShowFavicons == nil || *p.ShowFavicons }
+
+// OfficialChecksEnabled reports whether a self-built copy looks for new official releases.
+func (p UserPrefs) OfficialChecksEnabled() bool { return p.OfficialChecks == nil || *p.OfficialChecks }
 
 func (p *UserPrefs) UnmarshalJSON(data []byte) error {
 	type plain UserPrefs

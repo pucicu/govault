@@ -1,0 +1,404 @@
+{
+  "extDescription": {
+    "message": "Logins aus dem GoVault-Tresor ausfüllen und speichern, entsperrt per Touch ID, ohne dass die GoVault-App läuft."
+  },
+  "commandOpen": {
+    "message": "GoVault öffnen"
+  },
+  "searchPlaceholder": {
+    "message": "GoVault durchsuchen"
+  },
+  "settings": {
+    "message": "Einstellungen"
+  },
+  "hostUnavailable": {
+    "message": "GoVault-Hilfsprogramm nicht erreichbar: $1. In der GoVault-App „Einstellungen → Browser → Firefox-Erweiterung“ einschalten und Firefox neu starten."
+  },
+  "noVault": {
+    "message": "Kein Tresor gefunden. Bitte einmal in der GoVault-App anmelden."
+  },
+  "locked": {
+    "message": "GoVault ist gesperrt"
+  },
+  "masterPassword": {
+    "message": "Master-Passwort"
+  },
+  "unlockTouchID": {
+    "message": "Mit Touch ID entsperren"
+  },
+  "unlockPassword": {
+    "message": "Mit Master-Passwort entsperren"
+  },
+  "setupHint": {
+    "message": "Einmal mit dem Master-Passwort entsperren schaltet Touch ID für den Browser ein."
+  },
+  "unlocking": {
+    "message": "Wird entsperrt …"
+  },
+  "waitingTouchID": {
+    "message": "Warte auf Touch ID … Falls sich dieses Fenster schließt, bitte erneut öffnen."
+  },
+  "wrongPassword": {
+    "message": "Falsches Master-Passwort."
+  },
+  "noLoginsForPage": {
+    "message": "Keine Logins für diese Website"
+  },
+  "favorites": {
+    "message": "Favoriten"
+  },
+  "generator": {
+    "message": "Passwortgenerator"
+  },
+  "folders": {
+    "message": "Ordner"
+  },
+  "noFolder": {
+    "message": "Ohne Ordner"
+  },
+  "pendingNote": {
+    "message": "$1 im Browser gespeichert; GoVault lädt sie bei der nächsten Synchronisierung der App hoch."
+  },
+  "pendingBadge": {
+    "message": "neu"
+  },
+  "pendingTitle": {
+    "message": "Im Browser gespeichert; noch nicht auf dem Server"
+  },
+  "empty": {
+    "message": "Keine Einträge"
+  },
+  "nothingFound": {
+    "message": "Nichts gefunden"
+  },
+  "showItem": {
+    "message": "Eintrag anzeigen"
+  },
+  "back": {
+    "message": "Zurück"
+  },
+  "fill": {
+    "message": "Ausfüllen"
+  },
+  "filling": {
+    "message": "$1 wird ausgefüllt …"
+  },
+  "nothingFilled": {
+    "message": "Nichts ausgefüllt."
+  },
+  "copied": {
+    "message": "$1 kopiert"
+  },
+  "copy": {
+    "message": "Kopieren"
+  },
+  "clickToCopy": {
+    "message": "Zum Kopieren klicken"
+  },
+  "blocked": {
+    "message": "Bitte in der GoVault-App kopieren"
+  },
+  "currentCode": {
+    "message": "Aktueller Code"
+  },
+  "password": {
+    "message": "Passwort"
+  },
+  "regenerate": {
+    "message": "Neu erzeugen"
+  },
+  "genCharacters": {
+    "message": "Schriftzeichen"
+  },
+  "genWords": {
+    "message": "Wörter"
+  },
+  "genLength": {
+    "message": "Länge"
+  },
+  "genDigits": {
+    "message": "Ziffern"
+  },
+  "genSymbols": {
+    "message": "Symbole"
+  },
+  "genWordCount": {
+    "message": "Wörter"
+  },
+  "genAvoidAmbiguous": {
+    "message": "Mehrdeutige Zeichen vermeiden"
+  },
+  "generatedFilled": {
+    "message": "Eingetragen und kopiert. Nach dem Absenden des Formulars bietet GoVault an, den Login zu speichern."
+  },
+  "generatorHint": {
+    "message": "„Ausfüllen“ trägt das Passwort in die Felder für ein neues Passwort ein."
+  },
+  "lockNow": {
+    "message": "Jetzt sperren"
+  },
+  "touchIDOff": {
+    "message": "Touch ID für den Browser ausschalten"
+  },
+  "touchIDOffSub": {
+    "message": "Beim nächsten Mal wird das Master-Passwort verlangt"
+  },
+  "shortcutHint": {
+    "message": "GoVault öffnen mit ⌘⇧L (Firefox: Add-ons → Tastenkombinationen verwalten)."
+  },
+  "errorGeneric": {
+    "message": "Etwas ist schiefgegangen"
+  },
+  "errorNotFillable": {
+    "message": "Diese Seite kann nicht ausgefüllt werden."
+  },
+  "errorNoFields": {
+    "message": "Keine Anmeldefelder auf dieser Seite gefunden."
+  },
+  "errorNoPasswordField": {
+    "message": "Kein Passwortfeld auf dieser Seite gefunden."
+  },
+  "errorInsecure": {
+    "message": "Diese Seite ist nicht verschlüsselt (http). Kopieren Sie das Passwort, wenn Sie es trotzdem verwenden möchten."
+  },
+  "saveBarSaveTitle": {
+    "message": "Login für $1 in GoVault speichern?"
+  },
+  "saveBarUpdateTitle": {
+    "message": "Passwort von „$1“ aktualisieren?"
+  },
+  "saveBarNoUsername": {
+    "message": "(ohne Benutzernamen)"
+  },
+  "saveBarSave": {
+    "message": "Speichern"
+  },
+  "saveBarUpdate": {
+    "message": "Aktualisieren"
+  },
+  "saveBarNotNow": {
+    "message": "Jetzt nicht"
+  },
+  "saveBarSaved": {
+    "message": "Gespeichert. Nach der nächsten Synchronisierung der GoVault-App liegt es auf dem Server."
+  },
+  "type1": {
+    "message": "Logins"
+  },
+  "type2": {
+    "message": "Sichere Notizen"
+  },
+  "type3": {
+    "message": "Karten"
+  },
+  "type4": {
+    "message": "Identitäten"
+  },
+  "type5": {
+    "message": "SSH-Schlüssel"
+  },
+  "type6": {
+    "message": "Bankkonten"
+  },
+  "type7": {
+    "message": "Führerscheine"
+  },
+  "type8": {
+    "message": "Reisepässe"
+  },
+  "field_username": {
+    "message": "Benutzername"
+  },
+  "field_password": {
+    "message": "Passwort"
+  },
+  "field_totp": {
+    "message": "Einmalcode"
+  },
+  "field_uri": {
+    "message": "Website"
+  },
+  "field_notes": {
+    "message": "Notizen"
+  },
+  "field_cardholderName": {
+    "message": "Karteninhaber"
+  },
+  "field_brand": {
+    "message": "Marke"
+  },
+  "field_number": {
+    "message": "Nummer"
+  },
+  "field_expiry": {
+    "message": "Gültig bis"
+  },
+  "field_code": {
+    "message": "Prüfnummer"
+  },
+  "field_fullName": {
+    "message": "Name"
+  },
+  "field_company": {
+    "message": "Firma"
+  },
+  "field_email": {
+    "message": "E-Mail"
+  },
+  "field_phone": {
+    "message": "Telefon"
+  },
+  "field_address": {
+    "message": "Adresse"
+  },
+  "field_ssn": {
+    "message": "Sozialversicherungsnummer"
+  },
+  "field_passportNumber": {
+    "message": "Passnummer"
+  },
+  "field_licenseNumber": {
+    "message": "Führerscheinnummer"
+  },
+  "field_publicKey": {
+    "message": "Öffentlicher Schlüssel"
+  },
+  "field_fingerprint": {
+    "message": "Fingerabdruck"
+  },
+  "field_privateKey": {
+    "message": "Privater Schlüssel"
+  },
+  "field_bankName": {
+    "message": "Bank"
+  },
+  "field_nameOnAccount": {
+    "message": "Kontoinhaber"
+  },
+  "field_accountType": {
+    "message": "Kontoart"
+  },
+  "field_accountNumber": {
+    "message": "Kontonummer"
+  },
+  "field_routingNumber": {
+    "message": "Bankleitzahl"
+  },
+  "field_branchNumber": {
+    "message": "Filialnummer"
+  },
+  "field_pin": {
+    "message": "PIN"
+  },
+  "field_swiftCode": {
+    "message": "SWIFT/BIC"
+  },
+  "field_iban": {
+    "message": "IBAN"
+  },
+  "field_bankContactPhone": {
+    "message": "Telefon der Bank"
+  },
+  "field_firstName": {
+    "message": "Vorname"
+  },
+  "field_middleName": {
+    "message": "Zweiter Vorname"
+  },
+  "field_lastName": {
+    "message": "Nachname"
+  },
+  "field_dateOfBirth": {
+    "message": "Geburtsdatum"
+  },
+  "field_issuingCountry": {
+    "message": "Ausstellungsland"
+  },
+  "field_issuingState": {
+    "message": "Ausstellender Bundesstaat"
+  },
+  "field_issueDate": {
+    "message": "Ausstellungsdatum"
+  },
+  "field_expirationDate": {
+    "message": "Ablaufdatum"
+  },
+  "field_issuingAuthority": {
+    "message": "Ausstellende Behörde"
+  },
+  "field_licenseClass": {
+    "message": "Führerscheinklasse"
+  },
+  "field_surname": {
+    "message": "Nachname"
+  },
+  "field_givenName": {
+    "message": "Vorname"
+  },
+  "field_sex": {
+    "message": "Geschlecht"
+  },
+  "field_birthPlace": {
+    "message": "Geburtsort"
+  },
+  "field_nationality": {
+    "message": "Staatsangehörigkeit"
+  },
+  "field_passportType": {
+    "message": "Passtyp"
+  },
+  "field_nationalIdentificationNumber": {
+    "message": "Personalausweisnummer"
+  },
+  "cardsForForm": {
+    "message": "Karten für dieses Formular"
+  },
+  "identitiesForForm": {
+    "message": "Adressen für dieses Formular"
+  },
+  "errorInsecureCard": {
+    "message": "Diese Seite ist nicht verschlüsselt (http); GoVault trägt hier keine Karten ein."
+  },
+  "errorNoCardFields": {
+    "message": "Keine Kartenfelder auf dieser Seite gefunden."
+  },
+  "errorNoAddressFields": {
+    "message": "Keine Adressfelder auf dieser Seite gefunden."
+  },
+  "errorOtherSite": {
+    "message": "Die Anmeldefelder gehören zu einer anderen Website als dieser Login. GoVault trägt Logins nur in Rahmen der eigenen Website ein."
+  },
+  "iconLocked": {
+    "message": "GoVault (gesperrt)"
+  },
+  "syncNow": {
+    "message": "Jetzt synchronisieren"
+  },
+  "lastSynced": {
+    "message": "Zuletzt synchronisiert: $WHEN$",
+    "placeholders": {
+      "when": {
+        "content": "$1",
+        "example": "29.12.26, 17:30"
+      }
+    }
+  },
+  "neverSynced": {
+    "message": "Noch nicht synchronisiert"
+  },
+  "syncing": {
+    "message": "Synchronisiere …"
+  },
+  "syncedByApp": {
+    "message": "über die GoVault-App"
+  },
+  "syncFailed": {
+    "message": "Synchronisierung fehlgeschlagen"
+  },
+  "syncSlow": {
+    "message": "Die Synchronisierung dauert länger; sie läuft im Hintergrund weiter."
+  },
+  "syncNoSignIn": {
+    "message": "Keine gespeicherte Anmeldung. Melden Sie sich einmal in der GoVault-App an."
+  }
+}

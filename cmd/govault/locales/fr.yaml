@@ -1078,3 +1078,26 @@ github.com/nsgo-dev/nsgo/base/textview/locales:
   alertImportant: Important
   alertWarning: Avertissement
   alertCaution: Prudence
+browserLoginsSaved: "{count, plural, one {# identifiant de Firefox enregistré} other {# identifiants de Firefox enregistrés}}"
+browserLoginsSavedDetail: "Ils ont été enregistrés dans le navigateur pendant que GoVault était fermé."
+browserLoginsFailed: "Certains identifiants de Firefox n’ont pas encore pu être enregistrés"
+
+# Browser extension setting
+
+browserSection: "Navigateur"
+firefoxExtension: "Extension Firefox"
+firefoxExtensionDetail: "Permet à l’extension GoVault pour Firefox de remplir les identifiants et de déverrouiller avec Touch ID. L’activer enregistre le programme d’assistance de cette app auprès de Firefox."
+firefoxExtensionOther: "Firefox utilise actuellement un autre programme d’assistance : {path}"
+firefoxExtensionFailed: "Impossible de modifier l’enregistrement auprès de Firefox"
+
+# Self-built copy and official releases
+
+selfBuiltDetail: "Une copie compilée ici avec ses propres ajouts, comme l’extension Firefox. Elle n’installe pas les mises à jour officielles, qui les supprimeraient."
+checkOfficialRelease: "Rechercher une version officielle"
+openReleasePage: "Ouvrir la page de la version"
+officialChecks: "Rechercher chaque jour les versions officielles"
+officialChecksDetail: "Un simple avis ; rien n’est téléchargé ni installé."
+officialReleaseOut: "GoVault {version} est disponible"
+officialReleaseHowTo: "N’installez pas le paquet officiel. Intégrez le nouveau code à cette copie et recompilez-la avec scripts/build-app-local.sh pour conserver les ajouts."
+officialUpToDate: "Aucune version officielle plus récente."
+officialCheckFailed: "Impossible de rechercher les versions officielles"

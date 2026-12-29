@@ -1417,3 +1417,44 @@ expiredCard:
 weakPassword:
   message: Weak password
   description: A short warning under a login's password in the item details.
+browserLoginsSaved:
+  message: "{count, plural, one {Saved # login from Firefox} other {Saved # logins from Firefox}}"
+  description: A notice after the app uploaded logins that the Firefox extension saved while the app was closed; count is how many.
+browserLoginsSavedDetail:
+  message: "They were saved in the browser while GoVault was closed."
+  description: The second line of the notice after uploading logins saved in Firefox.
+browserLoginsFailed:
+  message: "Some logins from Firefox could not be saved yet"
+  description: A warning when logins saved in Firefox could not be uploaded; GoVault tries again at the next sync.
+
+# Browser extension setting
+
+browserSection:
+  message: Browser
+  description: The Settings section for the Firefox extension.
+firefoxExtension:
+  message: Firefox extension
+  description: The setting that registers GoVault's helper with Firefox; Firefox is a name and is not translated.
+firefoxExtensionDetail: Lets the GoVault add-on for Firefox fill in logins and unlock with Touch ID. Turning this on registers the helper in this app with Firefox.
+firefoxExtensionOther:
+  message: "Firefox currently uses another helper: {path}"
+  description: path is the file of the helper program Firefox is registered to use.
+firefoxExtensionFailed: Could not change the Firefox registration
+
+# Self-built copy and official releases
+
+selfBuiltDetail: A copy built here with its own additions, such as the Firefox extension. It does not install official updates, which would remove them.
+checkOfficialRelease:
+  message: Check for Official Release
+  description: Button that looks up the newest official GoVault release (verb).
+openReleasePage:
+  message: Open Release Page
+  description: Button that opens the official release's web page.
+officialChecks: Look for official releases daily
+officialChecksDetail: Only a notice; nothing is downloaded or installed.
+officialReleaseOut:
+  message: "GoVault {version} is out"
+  description: version is the new official release, such as 0.10.2.
+officialReleaseHowTo: Do not install the official package. Merge the new code into this copy and build it again with scripts/build-app-local.sh, so the additions stay.
+officialUpToDate: No newer official release.
+officialCheckFailed: Could not look for official releases

@@ -886,3 +886,26 @@ bulkMoveStopped: 移动未完成
 bulkMoveMaybePartial: "{reason} 部分项目可能已在文件夹中。"
 expiredCard: 卡片已过期
 weakPassword: 弱密码
+browserLoginsSaved: "{count, plural, other {已保存来自 Firefox 的 # 个登录信息}}"
+browserLoginsSavedDetail: "这些是在 GoVault 关闭期间于浏览器中保存的。"
+browserLoginsFailed: "部分来自 Firefox 的登录信息尚未能保存"
+
+# Browser extension setting
+
+browserSection: "浏览器"
+firefoxExtension: "Firefox 扩展"
+firefoxExtensionDetail: "让 Firefox 的 GoVault 扩展填写登录信息并使用 Touch ID 解锁。开启后，此应用中的辅助程序会注册到 Firefox。"
+firefoxExtensionOther: "Firefox 当前使用另一个辅助程序：{path}"
+firefoxExtensionFailed: "无法更改 Firefox 中的注册"
+
+# Self-built copy and official releases
+
+selfBuiltDetail: "在此构建的副本，带有自己的附加功能，例如 Firefox 扩展。它不会安装官方更新，因为官方更新会移除这些功能。"
+checkOfficialRelease: "检查官方版本"
+openReleasePage: "打开发布页面"
+officialChecks: "每天检查官方版本"
+officialChecksDetail: "仅提示；不会下载或安装任何内容。"
+officialReleaseOut: "GoVault {version} 已发布"
+officialReleaseHowTo: "请勿安装官方安装包。请将新代码合并到此副本，并用 scripts/build-app-local.sh 重新构建，以保留附加功能。"
+officialUpToDate: "没有更新的官方版本。"
+officialCheckFailed: "无法检查官方版本"

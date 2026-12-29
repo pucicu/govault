@@ -114,6 +114,10 @@ func (m *AppModel) syncNow(silent, retryDeferred bool) {
 			if !silent {
 				m.ShowToast(ui.ToastSuccess, locales.VaultSynced(m.Scope), "")
 			}
+			m.uploadBrowserLogins()
+			if m.Hooks.Synced != nil {
+				m.Hooks.Synced()
+			}
 		})
 	}()
 }

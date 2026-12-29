@@ -1078,3 +1078,26 @@ github.com/nsgo-dev/nsgo/base/textview/locales:
   alertImportant: 중요
   alertWarning: 경고
   alertCaution: 주의
+browserLoginsSaved: "{count, plural, other {Firefox 로그인 #개를 저장했습니다}}"
+browserLoginsSavedDetail: "GoVault가 닫혀 있는 동안 브라우저에서 저장된 항목입니다."
+browserLoginsFailed: "일부 Firefox 로그인을 아직 저장하지 못했습니다"
+
+# Browser extension setting
+
+browserSection: "브라우저"
+firefoxExtension: "Firefox 확장 프로그램"
+firefoxExtensionDetail: "Firefox용 GoVault 확장 프로그램이 로그인을 채우고 Touch ID로 잠금 해제할 수 있게 합니다. 켜면 이 앱의 도우미가 Firefox에 등록됩니다."
+firefoxExtensionOther: "Firefox가 현재 다른 도우미를 사용합니다: {path}"
+firefoxExtensionFailed: "Firefox 등록을 변경할 수 없습니다"
+
+# Self-built copy and official releases
+
+selfBuiltDetail: "여기서 빌드한 자체 추가 기능(예: Firefox 확장 프로그램)이 포함된 사본입니다. 추가 기능이 사라지므로 공식 업데이트를 설치하지 않습니다."
+checkOfficialRelease: "공식 버전 확인"
+openReleasePage: "릴리스 페이지 열기"
+officialChecks: "매일 공식 버전 확인"
+officialChecksDetail: "알림만 표시하며 아무것도 다운로드하거나 설치하지 않습니다."
+officialReleaseOut: "GoVault {version}이(가) 출시되었습니다"
+officialReleaseHowTo: "공식 패키지를 설치하지 마세요. 새 코드를 이 사본에 병합하고 scripts/build-app-local.sh로 다시 빌드해야 추가 기능이 유지됩니다."
+officialUpToDate: "더 새로운 공식 버전이 없습니다."
+officialCheckFailed: "공식 버전을 확인할 수 없습니다"

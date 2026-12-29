@@ -1,0 +1,408 @@
+{
+  "extDescription": {
+    "message": "Fill and save logins from your GoVault vault and unlock with Touch ID, without the GoVault app running."
+  },
+  "commandOpen": {
+    "message": "Open GoVault"
+  },
+  "searchPlaceholder": {
+    "message": "Search GoVault"
+  },
+  "settings": {
+    "message": "Settings"
+  },
+  "hostUnavailable": {
+    "message": "GoVault helper unavailable: $1. In the GoVault app, turn on Settings → Browser → Firefox extension, then restart Firefox."
+  },
+  "noVault": {
+    "message": "No vault found. Sign in once in the GoVault app."
+  },
+  "locked": {
+    "message": "GoVault is locked"
+  },
+  "masterPassword": {
+    "message": "Master password"
+  },
+  "unlockTouchID": {
+    "message": "Unlock with Touch ID"
+  },
+  "unlockPassword": {
+    "message": "Unlock with master password"
+  },
+  "setupHint": {
+    "message": "Unlocking with the master password once turns on Touch ID for the browser."
+  },
+  "unlocking": {
+    "message": "Unlocking…"
+  },
+  "waitingTouchID": {
+    "message": "Waiting for Touch ID… If this window closes, open it again."
+  },
+  "wrongPassword": {
+    "message": "Wrong master password."
+  },
+  "noLoginsForPage": {
+    "message": "No logins for this site"
+  },
+  "favorites": {
+    "message": "Favorites"
+  },
+  "generator": {
+    "message": "Password generator"
+  },
+  "folders": {
+    "message": "Folders"
+  },
+  "noFolder": {
+    "message": "No folder"
+  },
+  "pendingNote": {
+    "message": "$1 saved in the browser; GoVault uploads them at the next sync of the app."
+  },
+  "pendingBadge": {
+    "message": "new"
+  },
+  "pendingTitle": {
+    "message": "Saved in the browser; not yet on the server"
+  },
+  "empty": {
+    "message": "Nothing here"
+  },
+  "nothingFound": {
+    "message": "Nothing found"
+  },
+  "showItem": {
+    "message": "Show item"
+  },
+  "back": {
+    "message": "Back"
+  },
+  "fill": {
+    "message": "Fill"
+  },
+  "filling": {
+    "message": "Filling $1…"
+  },
+  "nothingFilled": {
+    "message": "Nothing filled."
+  },
+  "copied": {
+    "message": "$1 copied"
+  },
+  "copy": {
+    "message": "Copy"
+  },
+  "clickToCopy": {
+    "message": "Click to copy"
+  },
+  "blocked": {
+    "message": "Copy this in the GoVault app"
+  },
+  "currentCode": {
+    "message": "Current code"
+  },
+  "password": {
+    "message": "Password"
+  },
+  "regenerate": {
+    "message": "Regenerate"
+  },
+  "genCharacters": {
+    "message": "Characters"
+  },
+  "genWords": {
+    "message": "Words"
+  },
+  "genLength": {
+    "message": "Length"
+  },
+  "genDigits": {
+    "message": "Digits"
+  },
+  "genSymbols": {
+    "message": "Symbols"
+  },
+  "genWordCount": {
+    "message": "Words"
+  },
+  "genAvoidAmbiguous": {
+    "message": "Avoid ambiguous characters"
+  },
+  "generatedFilled": {
+    "message": "Filled and copied. GoVault offers to save the login after you submit the form."
+  },
+  "generatorHint": {
+    "message": "Fill puts the password into the page's new-password fields."
+  },
+  "lockNow": {
+    "message": "Lock now"
+  },
+  "touchIDOff": {
+    "message": "Turn off Touch ID for the browser"
+  },
+  "touchIDOffSub": {
+    "message": "Asks for the master password next time"
+  },
+  "shortcutHint": {
+    "message": "Open GoVault with ⌘⇧L (Firefox: Add-ons → Manage Extension Shortcuts)."
+  },
+  "errorGeneric": {
+    "message": "Something went wrong"
+  },
+  "errorNotFillable": {
+    "message": "This page cannot be filled."
+  },
+  "errorNoFields": {
+    "message": "No login fields found on this page."
+  },
+  "errorNoPasswordField": {
+    "message": "No password field found on this page."
+  },
+  "errorInsecure": {
+    "message": "This page is not encrypted (http). Copy the password if you still want to use it."
+  },
+  "saveBarSaveTitle": {
+    "message": "Save login for $1 in GoVault?"
+  },
+  "saveBarUpdateTitle": {
+    "message": "Update the password of $1?"
+  },
+  "saveBarNoUsername": {
+    "message": "(no username)"
+  },
+  "saveBarSave": {
+    "message": "Save"
+  },
+  "saveBarUpdate": {
+    "message": "Update"
+  },
+  "saveBarNotNow": {
+    "message": "Not now"
+  },
+  "saveBarSaved": {
+    "message": "Saved. It is on the server after the GoVault app's next sync."
+  },
+  "type1": {
+    "message": "Logins"
+  },
+  "type2": {
+    "message": "Secure notes"
+  },
+  "type3": {
+    "message": "Cards"
+  },
+  "type4": {
+    "message": "Identities"
+  },
+  "type5": {
+    "message": "SSH keys"
+  },
+  "type6": {
+    "message": "Bank accounts"
+  },
+  "type7": {
+    "message": "Driver's licenses"
+  },
+  "type8": {
+    "message": "Passports"
+  },
+  "field_username": {
+    "message": "Username"
+  },
+  "field_password": {
+    "message": "Password"
+  },
+  "field_totp": {
+    "message": "One-time code"
+  },
+  "field_uri": {
+    "message": "Website"
+  },
+  "field_notes": {
+    "message": "Notes"
+  },
+  "field_cardholderName": {
+    "message": "Cardholder"
+  },
+  "field_brand": {
+    "message": "Brand"
+  },
+  "field_number": {
+    "message": "Number"
+  },
+  "field_expiry": {
+    "message": "Expires"
+  },
+  "field_code": {
+    "message": "Security code"
+  },
+  "field_fullName": {
+    "message": "Name"
+  },
+  "field_company": {
+    "message": "Company"
+  },
+  "field_email": {
+    "message": "Email"
+  },
+  "field_phone": {
+    "message": "Phone"
+  },
+  "field_address": {
+    "message": "Address"
+  },
+  "field_ssn": {
+    "message": "Social security number"
+  },
+  "field_passportNumber": {
+    "message": "Passport number"
+  },
+  "field_licenseNumber": {
+    "message": "License number"
+  },
+  "field_publicKey": {
+    "message": "Public key"
+  },
+  "field_fingerprint": {
+    "message": "Fingerprint"
+  },
+  "field_privateKey": {
+    "message": "Private key"
+  },
+  "field_bankName": {
+    "message": "Bank"
+  },
+  "field_nameOnAccount": {
+    "message": "Account holder"
+  },
+  "field_accountType": {
+    "message": "Account type"
+  },
+  "field_accountNumber": {
+    "message": "Account number"
+  },
+  "field_routingNumber": {
+    "message": "Routing number"
+  },
+  "field_branchNumber": {
+    "message": "Branch number"
+  },
+  "field_pin": {
+    "message": "PIN"
+  },
+  "field_swiftCode": {
+    "message": "SWIFT/BIC"
+  },
+  "field_iban": {
+    "message": "IBAN"
+  },
+  "field_bankContactPhone": {
+    "message": "Bank phone"
+  },
+  "field_firstName": {
+    "message": "First name"
+  },
+  "field_middleName": {
+    "message": "Middle name"
+  },
+  "field_lastName": {
+    "message": "Last name"
+  },
+  "field_dateOfBirth": {
+    "message": "Date of birth"
+  },
+  "field_issuingCountry": {
+    "message": "Issuing country"
+  },
+  "field_issuingState": {
+    "message": "Issuing state"
+  },
+  "field_issueDate": {
+    "message": "Issue date"
+  },
+  "field_expirationDate": {
+    "message": "Expiration date"
+  },
+  "field_issuingAuthority": {
+    "message": "Issuing authority"
+  },
+  "field_licenseClass": {
+    "message": "License class"
+  },
+  "field_surname": {
+    "message": "Surname"
+  },
+  "field_givenName": {
+    "message": "Given name"
+  },
+  "field_sex": {
+    "message": "Sex"
+  },
+  "field_birthPlace": {
+    "message": "Place of birth"
+  },
+  "field_nationality": {
+    "message": "Nationality"
+  },
+  "field_passportType": {
+    "message": "Passport type"
+  },
+  "field_nationalIdentificationNumber": {
+    "message": "National ID number"
+  },
+  "cardsForForm": {
+    "message": "Cards for this form"
+  },
+  "identitiesForForm": {
+    "message": "Addresses for this form"
+  },
+  "errorInsecureCard": {
+    "message": "This page is not encrypted (http); GoVault does not fill cards here."
+  },
+  "errorNoCardFields": {
+    "message": "No card fields found on this page."
+  },
+  "errorNoAddressFields": {
+    "message": "No address fields found on this page."
+  },
+  "errorOtherSite": {
+    "message": "The login fields belong to another site than this login. GoVault fills a login only into frames of its own site."
+  },
+  "iconLocked": {
+    "message": "GoVault (locked)",
+    "description": "Toolbar button title while the vault is locked."
+  },
+  "syncNow": {
+    "message": "Sync now",
+    "description": "Settings row that syncs the vault with the server."
+  },
+  "lastSynced": {
+    "message": "Last synced: $WHEN$",
+    "description": "Below Sync now; $WHEN$ is a date and time.",
+    "placeholders": {
+      "when": {
+        "content": "$1",
+        "example": "29.12.26, 17:30"
+      }
+    }
+  },
+  "neverSynced": {
+    "message": "Not synced yet"
+  },
+  "syncing": {
+    "message": "Syncing…"
+  },
+  "syncedByApp": {
+    "message": "via the GoVault app",
+    "description": "After the sync time when the running app synced for the browser."
+  },
+  "syncFailed": {
+    "message": "Sync failed"
+  },
+  "syncSlow": {
+    "message": "The sync is taking long; it continues in the background."
+  },
+  "syncNoSignIn": {
+    "message": "No saved sign-in. Sign in once in the GoVault app."
+  }
+}

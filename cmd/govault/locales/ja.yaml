@@ -1015,3 +1015,26 @@ github.com/nsgo-dev/nsgo/base/textview/locales:
   alertImportant: 重要
   alertWarning: 警告
   alertCaution: 注意
+browserLoginsSaved: "{count, plural, other {Firefox のログインを # 件保存しました}}"
+browserLoginsSavedDetail: "GoVault が閉じている間にブラウザで保存されたものです。"
+browserLoginsFailed: "Firefox のログインの一部をまだ保存できませんでした"
+
+# Browser extension setting
+
+browserSection: "ブラウザ"
+firefoxExtension: "Firefox 拡張機能"
+firefoxExtensionDetail: "Firefox 用 GoVault 拡張機能でログインを入力し、Touch ID でロック解除できるようにします。オンにすると、このアプリのヘルパーが Firefox に登録されます。"
+firefoxExtensionOther: "Firefox は現在、別のヘルパーを使用しています: {path}"
+firefoxExtensionFailed: "Firefox への登録を変更できませんでした"
+
+# Self-built copy and official releases
+
+selfBuiltDetail: "ここでビルドした独自の追加機能（Firefox 拡張機能など）を含むコピーです。追加機能が失われるため、公式アップデートはインストールしません。"
+checkOfficialRelease: "公式バージョンを確認"
+openReleasePage: "リリースページを開く"
+officialChecks: "公式バージョンを毎日確認"
+officialChecksDetail: "通知のみで、何もダウンロードやインストールはしません。"
+officialReleaseOut: "GoVault {version} がリリースされました"
+officialReleaseHowTo: "公式パッケージはインストールしないでください。新しいコードをこのコピーに取り込み、scripts/build-app-local.sh で再ビルドすると追加機能が保たれます。"
+officialUpToDate: "新しい公式バージョンはありません。"
+officialCheckFailed: "公式バージョンを確認できませんでした"
